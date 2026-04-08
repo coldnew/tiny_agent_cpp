@@ -1,6 +1,6 @@
 # TinyAgent C++ Clone
 
-`tiny_agent_cpp` is a C++ rewrite of the Python `tiny_agent` project with the same core feature set:
+`tiny_agent_cpp` is a C++ rewrite of the Python [tiny_agent](https://github.com/wp931120/tiny_agent.git) project with the same core feature set:
 
 - SSE streaming chat output
 - iterative tool-calling loop
