@@ -1,0 +1,44 @@
+#pragma once
+
+#include <functional>
+#include <string>
+
+#include <nlohmann/json.hpp>
+
+#include "agent_loop.hpp"
+#include "context_builder.hpp"
+#include "memory_store.hpp"
+#include "openai_stream_client.hpp"
+#include "skills_loader.hpp"
+#include "tools.hpp"
+
+// TinyAgent composes memory/skills/context/tools/loop and exposes a simple interface.
+class TinyAgent {
+ public:
+  TinyAgent(const std::string& workspace_dir,
+            const std::string& api_key,
+            const std::string& base_url,
+            const std::string& model);
+
+  // Run one chat turn and stream structured events.
+  void ChatStream(const std::string& user_message,
+                  const std::function<void(const nlohmann::json&)>& emit_event);
+
+  // API helpers.
+  nlohmann::json GetSkillsSummary();
+  nlohmann::json GetToolsSummary() const;
+  nlohmann::json GetTokens() const;
+  nlohmann::json GetAllMessages() const;
+  std::string GetLongTermMemory() const;
+  void ClearMemory();
+
+ private:
+  std::string workspace_dir_;
+
+  MemoryStore memory_;
+  SkillsLoader skills_;
+  ToolRegistry tools_;
+  ContextBuilder context_;
+  OpenAIStreamClient client_;
+  AgentLoop loop_;
+};

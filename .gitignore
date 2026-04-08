@@ -1,0 +1,14 @@
+/build*
+
+# Config with secrets
+config.yaml
+
+# Workspace runtime data
+workspace/memory/
+workspace/outputs/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
